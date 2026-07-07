@@ -1,0 +1,175 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Protein Plus Design System
+ * ──────────────────────────
+ * Colors:  ink · bone · steel · brass · sage · rust
+ * Fonts:   Fraunces (display) · Inter (body) · JetBrains Mono (data)
+ * Radius:  8px base (refined, not bubbly)
+ * Spacing: 8px scale
+ */
+
+@theme inline {
+  /* ── Brand color tokens ── */
+  --color-ink: #16140F;
+  --color-bone: #FFFFFF;
+  --color-steel: #8B887E;
+  --color-brass: #16140F;
+  --color-sage: #6B7156;
+  --color-rust: #B3402E;
+
+  /* ── Tints for hover/active states ── */
+  --color-brass-light: #2A2720;
+  --color-brass-dark: #000000;
+  --color-bone-dark: #F5F5F7;
+  --color-ink-light: #2A2720;
+
+  /* ── Semantic mappings (shadcn compatibility) ── */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* ── Font families ── */
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-fraunces);
+  --font-mono: var(--font-jetbrains-mono);
+
+  /* ── Radius scale (refined, 8px base) ── */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 10px;
+  --radius-2xl: 12px;
+  --radius-3xl: 16px;
+  --radius-4xl: 20px;
+}
+
+/* ── Light mode (default — white background, ink text) ── */
+:root {
+  --background: #FFFFFF;
+  --foreground: #16140F;
+  --card: #FFFFFF;
+  --card-foreground: #16140F;
+  --popover: #FFFFFF;
+  --popover-foreground: #16140F;
+  --primary: #16140F;
+  --primary-foreground: #FFFFFF;
+  --secondary: #F5F5F7;
+  --secondary-foreground: #16140F;
+  --muted: #F5F5F7;
+  --muted-foreground: #8B887E;
+  --accent: #16140F;
+  --accent-foreground: #FFFFFF;
+  --destructive: #B3402E;
+  --border: #E5E5E7;
+  --input: #E5E5E7;
+  --ring: #16140F;
+  --radius: 0.5rem;
+}
+
+/* ── Dark mode (ink background, bone text) ── */
+.dark {
+  --background: #16140F;
+  --foreground: #FFFFFF;
+  --card: #1E1C16;
+  --card-foreground: #FFFFFF;
+  --popover: #1E1C16;
+  --popover-foreground: #FFFFFF;
+  --primary: #FFFFFF;
+  --primary-foreground: #16140F;
+  --secondary: #2A2720;
+  --secondary-foreground: #FFFFFF;
+  --muted: #2A2720;
+  --muted-foreground: #8B887E;
+  --accent: #FFFFFF;
+  --accent-foreground: #16140F;
+  --destructive: #D4604E;
+  --border: #3A3630;
+  --input: #3A3630;
+  --ring: #FFFFFF;
+}
+
+/* ── Base layer ── */
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html {
+    @apply font-sans;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "rlig" 1, "calt" 1;
+    overscroll-behavior-y: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Hairline dividers — use as .divider or hr */
+  hr,
+  .divider {
+    @apply border-t border-steel/20;
+  }
+
+  /* Brass accent divider variant */
+  .divider-brass {
+    @apply border-t border-brass/30;
+  }
+
+  /* Macro strip — the brand's signature data display */
+  .macro-strip {
+    @apply font-mono text-xs tracking-[0.15em] uppercase text-steel;
+  }
+
+  /* Display heading utility */
+  .font-display {
+    font-family: var(--font-fraunces);
+  }
+}
+
+/* ── Infinite scrolling marquee utilities ── */
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-container {
+  overflow: hidden;
+  width: 100%;
+  display: flex;
+}
+
+.marquee-content {
+  display: flex;
+  width: max-content;
+  animation: marquee 35s linear infinite;
+}
+
+.marquee-content:hover {
+  animation-play-state: paused;
+}
